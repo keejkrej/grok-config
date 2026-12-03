@@ -3,7 +3,8 @@ command = "paper"
 args = ["mcp"]
 
 [mcp_servers.ambient]
-url = "http://127.0.0.1:8765/mcp"
+command = "ambient"
+args = ["mcp"]
 
 [mcp_servers.mobbin]
 command = "npx"

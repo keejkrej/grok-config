@@ -22,6 +22,8 @@ Run `./install.sh` (Git Bash, macOS, Linux) or `./install.ps1` (PowerShell). Ove
 
 The `paper` server runs the `paper` CLI that Paper Desktop installs into `~/.paper/bin`;
 add that directory to `PATH` (on Windows: `%USERPROFILE%\.paper\bin` in the user `Path`).
+The `ambient` server runs `ambient mcp` over stdio; keep Ambient Desktop (Rune) running and
+`ambient` on `PATH`.
 The `browse` server runs the `browse` CLI from `~/.local/bin`; keep that directory on `PATH`
 (on Windows: `%USERPROFILE%\.local\bin`) and install the browse extension in your Chrome-family browser.
 `mobbin` runs through [`mcp-remote`](https://github.com/geelen/mcp-remote). The first time an agent starts
