@@ -50,10 +50,16 @@ still ship as native Grok MCP servers from `config.mcp.toml`.
 
 ## Orchestration
 
-`rules/primary.md` keeps the primary conversation on planning, delegation, and verification.
-Use Grok's built-in `spawn_subagent` with `subagent_type` `worker`, `scout`, or `reviewer`
-(definitions under `~/.grok/agents/`). The primary may read/search but should not edit files or
-run shell commands itself. Delegated roles work directly and do not nest further orchestration.
+`rules/primary.md` keeps Ambient memory first, then requires the primary to coordinate and
+delegate ALL implementation, file changes, commands, and tests. Use Grok's built-in
+`spawn_subagent` with `subagent_type` `worker`, `scout`, or `reviewer` (definitions under
+`~/.grok/agents/`). The primary may only read/search enough to scope work and assess reports;
+it must not implement or run commands itself — always `spawn_subagent` for file or shell work,
+even if the tool description suggests calling tools directly. Use `scout` for read-only
+research; give workers focused non-overlapping tasks (do not invent extra parallel scouts for
+dependent work, and still always delegate edits/commands/tests); run `reviewer` on every
+non-trivial resulting diff before reporting completion; fixes go through `worker` then
+re-review. Delegated roles work directly and do not nest further orchestration.
 `scout` / `reviewer` list Read, Grep, Glob, Bash; prompts limit scout Bash to read-only inspection.
 
 These are prompt rules, not sandbox enforcement. Do not port pi's `subagent({ agent, task })`
