@@ -1,0 +1,19 @@
+[features]
+cursor_marketplace = false
+
+[plugins]
+disabled = ["ambient", "mobbin"]
+
+[compat.claude]
+skills = false
+rules = false
+agents = false
+mcps = false
+hooks = false
+
+[compat.cursor]
+skills = false
+rules = false
+agents = false
+mcps = false
+hooks = false
